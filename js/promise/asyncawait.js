@@ -1,13 +1,18 @@
 
 
-// async function getUser() {
-//     const response = await fetch(
-//         "https://jsonplaceholder.typicode.com/users/1"
-//     );
-//     const user = await response.json();
-//     return user;
-// }
+async function getUser() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/users/1"
+    );
+    const user = await response.json();
+    return user;
+}
 
+async function Blog(){
+    const blogres= await fetch("https://jsonplaceholder.typicode.com/posts")
+    const postData=await blogres.json()
+    return postData
+}
 
 // function getOrders(userId) {
 //     return Promise.resolve([
@@ -30,24 +35,24 @@
 // }
 
 
-// getUser()
-//     .then((user) => {
-//         console.log("User data:", user);
-//         return getOrders("order",user.id);
-//     })
+getUser()
+    .then((user) => {
+        console.log("User data:", user);
+        return getOrders("order",user.id);
+    })
 
-//     .then((orders) => {
-//         console.log("Orders:", orders);
-//         return getPayment(orders[0].id);
-//     })
+    .then((orders) => {
+        console.log("Orders:", orders);
+        return getPayment(orders[0].id);
+    })
 
-//     .then((payment) => {
-//         console.log("Payment:", payment);
-//     })
+    .then((payment) => {
+        console.log("Payment:", payment);
+    })
 
-//     .catch((error) => {
-//         console.log("Error:", error);
-//     });
+    .catch((error) => {
+        console.log("Error:", error);
+    });
 
 
 //async await and try catch

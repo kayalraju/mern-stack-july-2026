@@ -20,7 +20,7 @@
 
 // const myPromise = new Promise((resolve, reject) => {
 
-//     let success = true;
+//     let success = false;
 
 //     if (success) {
 //         resolve("Data received successfully");
