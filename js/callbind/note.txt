@@ -1,0 +1,4 @@
+in JavaScript, call(), apply(), and bind() are methods of the Function object.
+ They are used to control the value of this inside a function.
+
+All three methods allow us to borrow a function from one object and use it with another object.

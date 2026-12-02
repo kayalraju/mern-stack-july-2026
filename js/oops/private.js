@@ -1,3 +1,12 @@
+//**Access modifiers control where class properties and methods can be accessed.
+
+// In JavaScript, there are 3 commonly discussed access levels:
+// 1. Public
+// 2. Private
+// 3. Protected — JavaScript does not have a native protected keyword. */
+
+//They can only be accessed inside the same class
+
 // class BankAccount {
 //     #balance = 0; // Private property
 
@@ -18,11 +27,11 @@
 
 // account.deposit(5000);
 // account.showBalance();
-//  console.log(account.#balance);
+ //console.log(account.#balance); //You cannot directly access a private property outside the class.
 
 
 
-// //********************** */
+// //**********************Private members are created using the # symbol. */
 
 // class User {
 //     #password = "12345";
@@ -46,21 +55,21 @@
 
 //***pubic */
 
-class User {
-    password = "12345";
+// class User {
+//     password = "12345";
 
-    checkPassword() {
-        console.log("Password checking...");
-    }
+//     checkPassword() {
+//         console.log("Password checking...");
+//     }
 
-    login() {
-        this.checkPassword();
-        console.log("Login successful");
-    }
-}
+//     login() {
+//         this.checkPassword();
+//         console.log("Login successful");
+//     }
+// }
 
-const user = new User();
+// const user = new User();
 
-user.login();
+// user.login();
 
-console.log(user.password);
+// console.log(user.password);

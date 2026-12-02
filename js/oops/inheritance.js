@@ -1,5 +1,6 @@
 
 //basic structure
+//Inheritance means one class can reuse the properties and methods of another class.
 
 // class Parent{
 //     //properties
@@ -37,6 +38,8 @@
 // dog1.eat();
 // dog1.bark();
 
+
+//**When the parent class has a constructor, the child constructor can call it using super(). */
 // class Person{
 //     constructor(name,age){
 //         this.name=name;
@@ -64,7 +67,7 @@
 // student1.displayPerson();
 
 
-//method overriding
+//method overriding: A child class can replace/override a parent's method.
 
 
 
@@ -89,48 +92,48 @@
 
 //solve method overriding
 
-// class Animal{
-
-//     sound(){
-//         console.log("Animal makes a sound");
-//     }
-// }
-
-
-// class Dog extends Animal{
-//     sound(){
-//         super.sound();
-//         console.log("Dog barks");
-//     }
-// }
-
-
-// const dog=new Dog();
-// dog.sound();
-
-
-//multilevel inheritance
 class Animal{
-    eat(){
-        console.log("Animal is eating");
+
+    sound(){
+        console.log("Animal makes a sound");
     }
 }
 
-class Cat extends Animal{
-    walk(){
-        console.log("cat is walking");
-    }
-}
 
-class Dog extends Cat{
-    bark(){
-        console.log("Dog is barking");
+class Dog extends Animal{
+    sound(){
+        super.sound();
+        console.log("Dog barks");
     }
 }
 
 
 const dog=new Dog();
-dog.eat();
-dog.walk();
-dog.bark();
+dog.sound();
+
+
+//multilevel inheritance
+// class Animal{
+//     eat(){
+//         console.log("Animal is eating");
+//     }
+// }
+
+// class Cat extends Animal{
+//     walk(){
+//         console.log("cat is walking");
+//     }
+// }
+
+// class Dog extends Cat{
+//     bark(){
+//         console.log("Dog is barking");
+//     }
+// }
+
+
+// const dog=new Dog();
+// dog.eat();
+// dog.walk();
+// dog.bark();
 
