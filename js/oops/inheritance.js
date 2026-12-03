@@ -15,13 +15,9 @@
 // }
 
 // class Animal{
-
-    
 //     constructor(name){
 //         this.name=name;
 //     }
-
-   
 //     eat(){
 //         console.log(`${this.name} is eating`);
 //     }
@@ -40,31 +36,31 @@
 
 
 //**When the parent class has a constructor, the child constructor can call it using super(). */
-// class Person{
-//     constructor(name,age){
-//         this.name=name;
-//         this.age=age;
-//     }
+class Person{
+    constructor(name,age){
+        this.name=name;
+        this.age=age;
+    }
 
-//     displayPerson(){
-//         console.log(`Name: ${this.name}, Age: ${this.age}`);
-//     }
-// }
+    displayPerson(){
+        console.log(`Name: ${this.name}, Age: ${this.age}`);
+    }
+}
 
-// class Student extends Person{
-//     constructor(name,age,course){
-//         super(name,age);
-//         this.course=course;
-//     }
+class Student extends Person{
+    constructor(name,age,course){
+        super(name,age);
+        this.course=course;
+    }
 
-//     display(){
-//         console.log(`Name: ${this.name}, Age: ${this.age}, Course: ${this.course}`);
-//     }
-// }
+    display(){
+        console.log(`Name: ${this.name}, Age: ${this.age}, Course: ${this.course}`);
+    }
+}
 
-// const student1=new Student("Raju",25,"MernStack");
-// student1.display();
-// student1.displayPerson();
+const student1=new Student("Raju",25,"MernStack");
+student1.display();
+student1.displayPerson();
 
 
 //method overriding: A child class can replace/override a parent's method.
@@ -92,24 +88,24 @@
 
 //solve method overriding
 
-class Animal{
+// class Animal{
 
-    sound(){
-        console.log("Animal makes a sound");
-    }
-}
-
-
-class Dog extends Animal{
-    sound(){
-        super.sound();
-        console.log("Dog barks");
-    }
-}
+//     sound(){
+//         console.log("Animal makes a sound");
+//     }
+// }
 
 
-const dog=new Dog();
-dog.sound();
+// class Dog extends Animal{
+//     sound(){
+//         super.sound();
+//         console.log("Dog barks");
+//     }
+// }
+
+
+// const dog=new Dog();
+// dog.sound();
 
 
 //multilevel inheritance

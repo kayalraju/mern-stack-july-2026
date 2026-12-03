@@ -8,21 +8,27 @@ async function getUser() {
     return user;
 }
 
-async function Blog(){
-    const blogres= await fetch("https://jsonplaceholder.typicode.com/posts")
-    const postData=await blogres.json()
+//console.log(await getUser()); // Promise { <pending> }
+
+async function MyBlog(){
+    const blogdata=await fetch("https://jsonplaceholder.typicode.com/posts/1")
+    const postData=await blogdata.json()
     return postData
 }
+//console.log(await MyBlog())
 
-// function getOrders(userId) {
-//     return Promise.resolve([
-//         {
-//             id: 101,
-//             userId: userId,
-//             product: "Laptop"
-//         }
-//     ]);
-// }
+
+
+
+function getOrders(userId) {
+    return Promise.resolve([
+        {
+            id: 101,
+            userId: userId,
+            product: "Laptop"
+        }
+    ]);
+}
 
 
 // function getPayment(orderId) {
@@ -35,24 +41,24 @@ async function Blog(){
 // }
 
 
-getUser()
-    .then((user) => {
-        console.log("User data:", user);
-        return getOrders("order",user.id);
-    })
+// getUser()
+//     .then((user) => {
+//         console.log("User data:", user);
+//         return getOrders("order",user.id);
+//     })
 
-    .then((orders) => {
-        console.log("Orders:", orders);
-        return getPayment(orders[0].id);
-    })
+//     .then((orders) => {
+//         console.log("Orders:", orders);
+//         return getPayment(orders[0].id);
+//     })
 
-    .then((payment) => {
-        console.log("Payment:", payment);
-    })
+//     .then((payment) => {
+//         console.log("Payment:", payment);
+//     })
 
-    .catch((error) => {
-        console.log("Error:", error);
-    });
+//     .catch((error) => {
+//         console.log("Error:", error);
+//     });
 
 
 //async await and try catch
@@ -75,79 +81,83 @@ getUser()
 //     ];
 // }
 
-// async function getPayment(orderId) {
-//     return {
-//         orderId: orderId,
-//         amount: 50000,
-//         status: "Paid"
-//     };
-// }
+async function getPayment(orderId) {
+    return {
+        orderId: orderId,
+        amount: 50000,
+        status: "Paid"
+    };
+}
 
 // // Main function
-// async function main() {
-//     try {
-//         // Step 1: Get User
-//         const user = await getUser();
-//         console.log("User:");
-//         console.log(user);
-//         // Step 2: Get Orders using User ID
-//         const orders = await getOrders(user.id);
-//         console.log("Orders:");
-//         console.log(orders);
+async function main() {
+    try {
+        // Step 1: Get User
+        const user = await getUser();
+        console.log("User:");
+        console.log(user);
 
-//         // Step 3: Get Payment using Order ID
-//         const payment = await getPayment(orders[0].id);
+        const post=await MyBlog()
+        console.log("Post:");
+        console.log(post);
+        // Step 2: Get Orders using User ID
+        const orders = await getOrders(user.id);
+        console.log("Orders:");
+        console.log(orders);
 
-//         console.log("Payment:");
-//         console.log(payment);
+        // Step 3: Get Payment using Order ID
+        const payment = await getPayment(orders[0].id);
 
-//     } catch (error) {
+        console.log("Payment:");
+        console.log(payment);
 
-//         console.log("Error:", error);
+    } catch (error) {
 
-//     }
-// }
+        console.log("Error:", error);
 
-// main()
+    }
+}
+
+main()
 
 
 //******promise chain */
 //promise channinig is a way to handle multiple asynchronous operations in a sequence.
 
-function step1() {
-    return Promise.resolve("Step 1 completed");
-}
+// function step1() {
+//     return Promise.resolve("Step 1 completed");
+// }
 
-function step2() {
-    return Promise.resolve("Step 2 completed");
-}
+// function step2() {
+//     return Promise.resolve("Step 2 completed");
+// }
 
-function step3() {
-    return Promise.resolve("Step 3 completed");
-}
+// function step3() {
+//     return Promise.resolve("Step 3 completed");
+// }
 
-step1()
-    .then((result) => {
+// step1()
+//     .then((result) => {
 
-        console.log(result);
+//         console.log(result);
 
-        return step2();
+//         return step2();
 
-    })
-    .then((result) => {
+//     })
+//     .then((result) => {
 
-        console.log(result);
+//         console.log(result);
 
-        return step3();
+//         return step3();
 
-    })
-    .then((result) => {
+//     })
+//     .then((result) => {
 
-        console.log(result);
+//         console.log(result);
 
-    })
-    .catch((error) => {
+//     })
+//     .catch((error) => {
 
-        console.log(error);
+//         console.log(error);
 
-    });
+//     });

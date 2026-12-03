@@ -1,13 +1,8 @@
 const express = require('express');
+const studentController = require('../controller/student.controller');
 const router = express.Router();
 
-router.get('/', async (req, res) => {
-    try {
-        return "<h1>Students</h1>"
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to fetch students' });
-    }
-});
-
+router.get('/students', studentController.getallStudent);
+router.post('/students', studentController.createStudent);
 
 module.exports = router;

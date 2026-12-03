@@ -33,20 +33,21 @@
 
 // //**********************Private members are created using the # symbol. */
 
-// class User {
-//     #password = "12345";
+class User {
+    #password = "12345";
 
-//     #checkPassword() {
-//         console.log("Password checking...");
-//     }
+    #checkPassword() {
+        console.log("Password checking...");
+    }
 
-//     login() {
-//         this.#checkPassword();
-//         console.log("Login successful");
-//     }
-// }
+    login() {
+        this.#checkPassword();
+        console.log("Login successful");
+    }
+}
 
-// const user = new User();
+ const user = new User();
+ console.log(user.login()); //undefined
 
 // user.login();
 
