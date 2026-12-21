@@ -1,0 +1,37 @@
+{
+    "swaggerDefinition": {
+      "info": {
+        "title": "Api Doc for my project",
+        "version": "1.0.0",
+        "description": "API documentation create by webskitters",
+        "contact": {
+          "name": "Nodejs Students"
+        },
+        "servers": [
+          "http://localhost:3006",
+          "https://testing.com"
+          
+        ]  
+      },
+      "tags": [
+        {
+            "name": "Student",
+            "description": "Student CRUD API"
+        },
+        {
+            "name": "Authectication",
+            "description": "Auth API for user role"
+        },
+        {
+            "name": "Blog",
+            "description": "Blog Api"
+        }
+    ],
+    "schemes": "['https', 'http']"
+      
+    },
+    "apis": [
+      "./server.js",
+      "./src/router/*.js"
+    ]
+  }

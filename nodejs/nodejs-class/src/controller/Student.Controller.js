@@ -1,6 +1,43 @@
 const Student = require("../models/student.model");
 
 class StudentController {
+  // async CreateStudent(req, res) {
+  //   //console.log(req.body);
+  //   //console.log(req.file);
+  //   try {
+  //     const { name, email, phone, address } = req.body;
+  //     if (!name || !email || !phone || !address) {
+  //       logger.error("All fields are required");
+  //       return res.status(400).json({
+  //         success: false,
+  //         message: "All fields are required",
+  //       });
+  //     }
+  //     const studentData = new Student({
+  //       name,
+  //       email,
+  //       phone,
+  //       address,
+  //     });
+
+  //     if (req.file) {
+  //       studentData.image = req.file.path;
+  //     }
+
+  //     const data = await studentData.save();
+  //     return res.status(201).json({
+  //       success: true,
+  //       message: "Student created successfully",
+  //       data: data,
+  //     });
+  //   } catch (error) {
+  //     logger.error("Error creating student:", error);
+  //     return res.status(500).json({
+  //       success: false,
+  //       message: error.message,
+  //     });
+  //   }
+  // }
   async CreateStudent(req, res) {
     //console.log(req.body);
     //console.log(req.file);
@@ -19,10 +56,6 @@ class StudentController {
         phone,
         address,
       });
-
-      if (req.file) {
-        studentData.image = req.file.path;
-      }
 
       const data = await studentData.save();
       return res.status(201).json({

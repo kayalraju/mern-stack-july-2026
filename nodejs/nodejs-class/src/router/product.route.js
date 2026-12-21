@@ -6,7 +6,9 @@ const Router=express.Router();
 
 
 Router.get('/product',productController.getProduct)
+
 Router.get('/product/create',productController.createProduct)
+
 Router.post('/product/Store',productController.storeProduct)
 Router.get('/product/edit/:id',productController.editProduct)
 Router.post('/product/update/:id',productController.updateProduct)
